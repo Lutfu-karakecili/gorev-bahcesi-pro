@@ -1,0 +1,148 @@
+================================================================================
+ GÖREV BAHÇESİ PRO — YAPILANLAR ve YAPILACAKLAR (DETAYLI KILAVUZ)
+ Tarih: 27 Ağustos 2026
+ Klasör: Gorev_Bahcesi_PRO_Paket
+================================================================================
+
+A) BU KLASÖRDE NE VAR?
+-----------------------
+1) Gorev_Bahcesi_PRO.html
+   -> Ana dosya. out_index (1).html'in profesyonelleştirilmiş hali.
+   -> Çift tıklayınca tarayıcıda açılır. İnternet gerekmez (Google Sheets hariç).
+
+2) Gorev_Bahcesi_PRO_Admin.html  (aynı dosyanın kopyası, yedek isim)
+3) Gorev_Bahcesi_Sheets_Senkron.html (aynı dosyanın Sheets etiketli kopyası)
+
+4) out_index_ORIJINAL_YEDEK.html
+   -> İlk hali. Hiç dokunulmadı. Bir şey bozulursa buna dön.
+
+5) Code.gs
+   -> Google E-Tablo (Google Sheets) için Apps Script kodu.
+   -> Sheets > Uzantılar > Apps Script içine yapıştırılacak.
+
+6) GoogleSheets_Kurulum.md
+   -> Kısa kurulum özeti (bu txt'nin 5. bölümü).
+
+7) BENI_OKU__YAPILANLAR_ve_YAPILACAKLAR.txt
+   -> Şu an okuduğun dosya.
+
+
+B) NE YAPTIK? (ANA KOD BOZULMADAN)
+-----------------------------------
+Sen dedin: "ana kodu fazla karışma, admin tüm cihazları görsün, tüm yapılacaklar liste halinde olsun, daha profesyonel olsun, sonra da Google E-Tabloya bağlansın."
+
+1) ADMIN PANELİ PRO YAPILDI (eskiden sadece 2 tablo vardı):
+   - Üstte 4 istatistik kartı eklendi: Toplam Kullanıcı / Toplam Görev (tamamlanan) / Toplam Altın / Açan Çiçek
+   - Yanda 2 küçük grafik: En Aktif Kullanıcılar (XP) ve Bahçe Doluluk (çiçek sayısı)
+   - Alt sekmeler: Genel Bakış | Kullanıcılar | Tüm Yapılacaklar | Cihazlar | E-Tablo | Geri Bildirimler
+   - Kullanıcılar tablosu: arama kutusu, sıralama (ada/altına/XP/görev sayısına göre), XP seviye barı, görev/çiçek sayısı, altın verme, şifre değiştirme, silme, kullanıcı verisini indirme
+   - Tüm Yapılacaklar tablosu: TÜM kullanıcıların görevleri tek listede. Kolonlar: Kullanıcı, Tarih Anahtarı (örn 2026-08-19 veya 2026-M8-W3), Görev metni, Kategori, Zorluk, Durum (✅ Yapıldı / ⏳ Bekliyor). Arama + Durum filtresi + Kategori filtresi var. 300 satıra kadar gösterir.
+   - Cihazlar tablosu: Her kullanıcının UserAgent, platform, dil, ekran çözünürlüğü, saat dilimi, son giriş zamanı, giriş sayısı, kayıt tarihi. Her giriş/kayıtta otomatik güncellenir.
+   - Geri Bildirimler: Sil butonu eklendi, adminExportAll (tüm veriyi indirme) eklendi.
+   - CSS: stat-grid, stat-card, admin-subtab, badge, table-wrap gibi profesyonel sınıflar eklendi. Mevcut temalar (cyberpunk, sunset vb.) bozulmadı.
+
+2) CİHAZ TAKİBİ EKLENDİ:
+   - captureDeviceInfo() fonksiyonu: navigator.userAgent, platform, language, screen.width x height, timeZone
+   - sanitizeUserData() genişletildi: createdAt, lastLogin, lastDevice, loginCount
+   - doAuth() içinde login ve register anında bu bilgiler kaydediliyor.
+
+3) GOOGLE E-TABLO (SHEETS) ÇİFT YÖNLÜ SENKRON EKLENDİ:
+   - localStorage anahtarı: gb_sheet_config_v1 -> {url, auto, lastSync}
+   - Admin > E-Tablo sekmesi: Web App URL girişi, Bağla ve Test Et, E-Tablodan Çek, Tümünü E-Tabloya Gönder, Bağlantıyı Kes, Otomatik senkron (30sn), log kutusu, son senkron zamanı.
+   - addTask() -> yeni görev oluşturunca sheetPushRow({id, user, key, text, cat, diff, done}) ile E-Tabloya yazıyor.
+   - toggleTask() -> tamamlandı/bekliyor değişince aynı satırı güncelliyor.
+   - deleteTask() -> silince E-Tablodan da siliyor (sheetDeleteRow).
+   - sheetFetchAndMerge() -> E-Tablodan GET ?action=list ile çekiyor, id eşleşirse güncelliyor, yoksa yeni görev olarak ekliyor. Kullanıcı yoksa otomatik oluşturuyor (şifre 123456).
+   - Otomatik: sheetToggleAuto(true) -> 30 saniyede bir çekme. Girişte eğer auto açıksa 1.5sn sonra bir kez çekiyor.
+
+4) DOSYA GÜVENLİĞİ:
+   - Orijinal dosya yedeklendi: out_index_ORIJINAL_YEDEK.html
+   - JS syntax node --check ile doğrulandı (hata yok).
+   - Brace dengesi kontrol edildi.
+
+
+C) SEN NE YAPACAKSIN? (ADIM ADIM)
+----------------------------------
+ADIM 0 - DOSYAYI AÇ:
+   - Bu klasörde Gorev_Bahcesi_PRO.html'e çift tıkla.
+   - Tarayıcıda açılacak. Admin için: kullanıcı adı "admin", şifre "admin123" ile giriş yap.
+
+ADIM 1 - GOOGLE E-TABLO OLUŞTUR (Sheets bağlantısı istiyorsan, istemiyorsan atla):
+   1. https://sheets.google.com'a git, "Boş" tablo oluştur.
+   2. Üstte dosya adını "GorevBahcesi" yap.
+   3. Birinci satıra (A1'den I1'e) şu başlıkları TEK TEK yaz (harfi harfine):
+      A1: id    B1: user    C1: key    D1: text    E1: cat    F1: diff    G1: done    H1: timestamp    I1: source
+      Örnek:  id=user key=text cat=🍓 Çilek gibi görünecek. Renk önemli değil.
+   4. Başlık satırını dondur: Görünüm > Dondur > 1 satır (opsiyonel ama kolaylık).
+
+ADIM 2 - APPS SCRIPT EKLE:
+   1. E-Tabloda üst menü: Uzantılar > Apps Script
+   2. Açılan editörde Code.gs içindeki kodu sil, bu klasördeki Code.gs dosyasının İÇİNDEKİ her şeyi kopyala-yapıştır.
+   3. Kaydet (disket ikonu).
+   4. Üstte proje adı "GorevBahcesi API" yap (opsiyonel).
+
+ADIM 3 - WEB UYGULAMASI OLARAK YAYINLA (EN ÖNEMLİ ADIM):
+   1. Apps Script editöründe sağ üst: Dağıt > Yeni dağıtım
+   2. Dişli ikonuna bas: "Tür seçin" -> Web uygulaması
+   3. Açıklama: GorevBahcesi API
+   4. "Şu şekilde çalıştır": Kendim (e-posta adresin)
+   5. "Erişimi olanlar": Herkes (Anyone) -> BUNU SEÇMEZSEN HTML bağlanamaz.
+   6. Dağıt -> Yetkilendir -> İzin ver
+   7. Çıkan URL'yi kopyala: https://script.google.com/macros/s/XXXXX/exec şeklinde olacak.
+      DİKKAT: /exec ile bitmeli, /dev değil.
+
+ADIM 4 - HTML'DE BAĞLA:
+   1. Gorev_Bahcesi_PRO.html'i aç -> admin/admin123 giriş -> Admin Paneli
+   2. Üstteki alt sekmelerden "📗 E-Tablo" tıkla.
+   3. "APPS SCRIPT WEB APP URL" kutusuna kopyaladığın URL'yi yapıştır.
+   4. "🔗 Bağla ve Test Et" bas. Yeşil "● Bağlı" olacak. Log kutusunda "Bağlandı ✓" göreceksin.
+   5. Test: HTML'de Plan & Takvim'de bir görev ekle (örn: "Sheets testi"). Sonra E-Tabloya bak, satır gelmiş mi?
+   6. Ters test: E-Tabloda elle yeni satır ekle:
+      - id: 999999 (benzersiz sayı, Date.now gibi)
+      - user: deneme (küçük harf, HTML'deki kullanıcı adın)
+      - key: 2026-08-19  (takvimde hangi günde görünsün istiyorsan o tarih)
+      - text: E-Tablodan gelen görev
+      - cat: 🍓 Çilek
+      - diff: 2
+      - done: FALSE
+      - timestamp: =NOW() yazabilirsin veya boş bırak
+      - source: sheets
+      Sonra HTML'de Admin > E-Tablo > "⬇️ E-Tablodan Çek" bas veya "Otomatik senkron"u aç. Görev HTML'e gelmeli.
+   7. "Otomatik senkron (30sn)" kutusunu işaretlersen, her 30sn'de otomatik çeker.
+   8. İlk kez toplu göndermek için "⬆️ Tümünü E-Tabloya Gönder" bas (tüm kullanıcı görevlerini Sheets'e yazar).
+
+ADIM 5 - GÜNLÜK KULLANIM:
+   - Normal kullanıcılar giriş yapıp görev ekleyince, eğer admin E-Tablo bağladıysa, otomatik Sheets'e yazılır.
+   - Admin tüm görevleri "Tüm Yapılacaklar" listesinde arama/filtreyle görebilir.
+   - Cihaz bilgisi her girişte güncellenir, "Cihazlar" sekmesinde görünür.
+   - Tüm veriyi indirmek için: Admin > Genel Bakış üstünde "⬇️ Tüm Veriyi İndir"
+
+
+D) ÖNEMLİ NOTLAR VE SORUN GİDERME
+----------------------------------
+- E-Tablo bağlı değilken de uygulama %100 çalışır. Sheets sadece ek özellik, zorunlu değil.
+- Eğer "Bağlantı test ediliyor... Test başarısız" görürsen:
+   -> Apps Script dağıtımında "Herkes" seçili mi kontrol et.
+   -> URL /exec ile bitiyor mu?
+   -> Sheets adın "Sayfa1" değilse Code.gs içindeki const SHEET_NAME = 'Sayfa1' satırını kendi sayfa adına değiştir ve yeniden dağıt.
+- CORS hatası: Kod fetch no-cors kullanıyor, normal. Yazma başarılı olur ama yanıt okunamaz, log "Gönderildi" der.
+- key formatı: HTML takvim seviyesine göre: yıl "2026", ay "2026-M8", hafta "2026-M8-W3", gün "2026-08-19". E-Tabloda elle eklerken hangi seviyede görünsün istiyorsan o key'i yaz.
+- id benzersiz olmalı. HTML Date.now() kullanıyor. Sheets'te elle eklerken random büyük sayı yaz.
+- Şifreler plain text saklanıyor (localStorage). Gerçek projede hashlenmeli ama bu basit sürümde böyle.
+
+
+E) DOSYA SÜRÜMLERİ VE GERİ ALMA
+--------------------------------
+- Orijinal bozulursa: out_index_ORIJINAL_YEDEK.html'i kopyalayıp out_index (1).html üzerine yaz.
+- Bu paket dışındaki Desktop'taki orijinal dosya da duruyor: ~/Desktop/out_index (1).html ve yedeği.
+
+
+F) İLETİŞİM / PROJE KAYDI
+--------------------------
+- Proje adı: gorev-bahcesi (active-project.json)
+- Konum: ~/Desktop/Gorev_Bahcesi_PRO_Paket/
+- İstek üzerine admin PRO + Sheets senkron paketlendi.
+
+================================================================================
+ KOLAY GELSİN! Çift tıkla, admin/admin123 ile gir, E-Tablo URL'sini yapıştır.
+================================================================================

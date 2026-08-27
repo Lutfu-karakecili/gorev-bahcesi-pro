@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Görev Bahçesi | 2026 Başlangıçlı Takvim</title>
+  <meta name="theme-color" content="#2d5a27">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+
+  <style>
+    :root {
+      --bg: #f4f6f8; --surface: #ffffff; --surface-subtle: #f8fafc; --text: #0f172a; --text2: #475569;
+      --border: #e2e8f0; --primary: #2e7d32; --primary2: #4caf50; --primary-text: #ffffff;
+      --gold: #d97706; --gold-bg: #fef3c7; --danger: #ef4444; --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      --radius: 14px; --bg-overlay: rgba(244, 246, 248, 0.88);
+    }
+    [data-theme="dark"] {
+      --bg: #0b0f19; --surface: #131b2e; --surface-subtle: #1c263d; --text: #f8fafc; --text2: #94a3b8;
+      --border: #26334d; --primary: #4caf50; --primary2: #81c784; --primary-text: #0b0f19;
+      --gold: #fbbf24; --gold-bg: #2d2410; --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+      --bg-overlay: rgba(11, 15, 25, 0.88);
+    }
+
+    body.theme-cyberpunk {
+      --bg: #090014; --surface: #19052b; --surface-subtle: #290b45; --text: #00ffcc; --text2: #f72585;
+      --border: #f72585; --primary: #f72585; --primary2: #7209b7; --primary-text: #ffffff;
+      --gold: #00ffcc; --gold-bg: #1f0438; --bg-overlay: rgba(9, 0, 20, 0.85);
+    }
+    body.theme-sunset {
+      --bg: #2b0c0c; --surface: #4a1515; --surface-subtle: #611e1e; --text: #ffedd5; --text2: #fdba74;
+      --border: #ea580c; --primary: #ea580c; --primary2: #f97316; --primary-text: #ffffff;
+      --gold: #facc15; --gold-bg: #451a03; --bg-overlay: rgba(43, 12, 12, 0.85);
+    }
+    body.theme-cini {
+      --bg: #031b2e; --surface: #062c4a; --surface-subtle: #0c3e66; --text: #e0f2fe; --text2: #7dd3fc;
+      --border: #0284c7; --primary: #0284c7; --primary2: #38bdf8; --primary-text: #ffffff;
+      --gold: #38bdf8; --gold-bg: #082f49; --bg-overlay: rgba(3, 27, 46, 0.85);
+    }
+    body.theme-space {
+      --bg: #050512; --surface: #0e0e24; --surface-subtle: #171738; --text: #f1f3f9; --text2: #a5b4fc;
+      --border: #6366f1; --primary: #6366f1; --primary2: #818cf8; --primary-text: #ffffff;
+      --gold: #fbbf24; --gold-bg: #2e220a; --bg-overlay: rgba(5, 5, 18, 0.85);
+    }
+    body.theme-nature {
+      --bg: #061408; --surface: #0f2913; --surface-subtle: #163d1c; --text: #ecfdf5; --text2: #a7f3d0;
+      --border: #10b981; --primary: #10b981; --primary2: #34d399; --primary-text: #061408;
+      --gold: #f59e0b; --gold-bg: #262007; --bg-overlay: rgba(6, 20, 8, 0.85);
+    }
+    body.theme-aksa {
+      --bg: #141108; --surface: #2b2413; --surface-subtle: #42381e; --text: #fefce8; --text2: #fef08a;
+      --border: #eab308; --primary: #eab308; --primary2: #fde047; --primary-text: #141108;
+      --gold: #fde047; --gold-bg: #2d2410; --bg-overlay: rgba(20, 17, 8, 0.85);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: .25s ease;
+      min-height: 100vh;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    .overlay { min-height: 100vh; background: var(--bg-overlay); backdrop-filter: blur(5px); }
+    .container { max-width: 920px; margin: 0 auto; padding: 20px 16px 60px; }
+    .card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 16px; box-shadow: var(--shadow); }
+    .hidden { display: none !important; }
+
+    .bismillah { text-align: center; font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 16px; letter-spacing: 1px; }
+
+    .auth-center { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .auth-box { width: 100%; max-width: 400px; }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+    .logo { font-size: 22px; font-weight: 800; }
+    .gold-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--gold-bg); color: var(--gold); padding: 6px 14px; border-radius: 20px; font-weight: 800; border: 1.5px solid var(--gold); }
+    
+    .btn { padding: 10px 16px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: all .2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: var(--primary); color: var(--primary-text); }
+    .btn-secondary { background: var(--surface-subtle); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab { padding: 10px 16px; border-radius: 20px; border: 1.5px solid var(--border); background: var(--surface); cursor: pointer; font-weight: 700; color: var(--text2); transition: all .2s; font-size: 13px; }
+    .tab.active { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+
+    input, select, textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px; background: var(--surface-subtle); color: var(--text); font-size: 14px; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    
+    .breadcrumb { display: flex; gap: 8px; margin-bottom: 16px; font-size: 14px; flex-wrap: wrap; font-weight: 700; align-items: center; }
+    .breadcrumb span { cursor: pointer; color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media(max-width:600px){ .calendar-grid { grid-template-columns: repeat(3, 1fr); } }
+    .calendar-grid.days-grid { grid-template-columns: repeat(7, 1fr); }
+    @media(max-width:600px){ .calendar-grid.days-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .cal-cell {
+      background: var(--surface-subtle); border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 14px 8px; text-align: center; font-weight: 700; cursor: pointer; transition: all .2s;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    }
+    .cal-cell:hover { background: var(--primary); color: var(--primary-text); transform: scale(1.02); }
+    .cal-cell.active-node { border-color: var(--primary); border-width: 2.5px; box-shadow: 0 0 10px var(--primary); }
+    .cal-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+
+    .task-form { display: flex; gap: 8px; margin: 12px 0 16px; flex-wrap: wrap; }
+    .task-form input { flex: 2; min-width: 180px; }
+    .task-form select { flex: 1; min-width: 130px; }
+    
+    .task { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; }
+    .chk { width: 24px; height: 24px; border: 2px solid var(--text2); border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; flex-shrink: 0; }
+    .chk.on { background: var(--primary); border-color: var(--primary); }
+    .cat-tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 12px; background: var(--border); }
+    .del-btn { background: none; border: none; color: var(--danger); font-size: 18px; cursor: pointer; padding: 2px 6px; margin-left: auto; }
+
+    .garden-filter { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .garden-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(75px, 1fr)); gap: 10px; }
+    .garden-slot { background: var(--surface-subtle); border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 24px; gap: 4px; }
+    .garden-slot span { font-size: 10px; color: var(--text2); font-weight: 700; text-align: center; }
+
+    .shop-section-title { font-size: 16px; font-weight: 800; margin: 20px 0 10px; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+    .shop-item { padding: 16px; border: 2px solid var(--border); border-radius: 14px; text-align: center; background: var(--surface-subtle); display: flex; flex-direction: column; justify-content: space-between; }
+    .shop-item:hover { border-color: var(--primary); }
+    .shop-img { width: 100%; height: 95px; border-radius: 8px; object-fit: cover; margin-bottom: 8px; border: 1px solid var(--border); }
+    .active-buff-badge { display: inline-flex; align-items: center; gap: 4px; background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold); padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 800; margin-right: 6px; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13px; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--text2); text-transform: uppercase; font-size: 11px; }
+
+    .toast { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); background: var(--surface); color: var(--text); padding: 12px 24px; border-radius: 12px; box-shadow: var(--shadow); z-index: 999; opacity: 0; transition: all .3s; border: 2px solid var(--primary); font-weight: 700; pointer-events: none; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<div class="overlay">
+  <div class="toast" id="toast"></div>
+
+  <!-- AUTH -->
+  <div id="authPage" class="auth-center">
+    <div class="auth-box card">
+      <div class="bismillah">﷽ Bismillâhirrahmânirrahîm</div>
+      <h2 style="text-align:center; margin-bottom:4px;">🌱 Görev Bahçesi</h2>
+      <p style="text-align:center; color:var(--text2); font-size:13px; margin-bottom:18px;" id="authSub">Giriş Yap</p>
+      
+      <div style="margin-bottom:12px;">
+        <label style="font-size:11px; font-weight:700;">KULLANICI ADI</label>
+        <input id="aUser" placeholder="kullaniciadi">
+      </div>
+      <div style="margin-bottom:16px;">
+        <label style="font-size:11px; font-weight:700;">ŞİFRE</label>
+        <input id="aPass" type="password" placeholder="••••••" onkeydown="if(event.key==='Enter') doAuth()">
+      </div>
+      <div id="aErr" style="color:var(--danger); font-size:13px; text-align:center; margin-bottom:10px;"></div>
+      <button class="btn btn-primary" style="width:100%;" id="aBtn" onclick="doAuth()">Giriş Yap</button>
+      <div style="text-align:center; margin-top:12px;">
+        <button class="btn btn-secondary" style="background:none; border:none; text-decoration:underline; font-size:13px;" id="aToggle" onclick="toggleAuth()">Hesabın yok mu? Kaydol</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UYGULAMA -->
+  <div id="appPage" class="container hidden">
+    <div class="bismillah">﷽ Bismillâhirrahmânirrahîm</div>
+    
+    <div class="topbar">
+      <div class="logo">🌱 Görev Bahçesi</div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span class="gold-badge">🪙 <span id="uGold">0</span></span>
+        <span style="font-weight:700; font-size:14px;" id="uName"></span>
+        <button class="btn btn-secondary" onclick="toggleTheme()">🌓</button>
+        <button class="btn btn-secondary" onclick="logout()">Çıkış</button>
+      </div>
+    </div>
+
+    <!-- Aktif İksir Göstergesi -->
+    <div id="activeBuffsContainer" style="margin-bottom:12px;"></div>
+
+    <!-- Günlük Hatırlatıcı -->
+    <div class="card" style="padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <span style="font-size:11px; font-weight:800; color:var(--primary); text-transform:uppercase;">🔔 GÜNLÜK HATIRLATICI / NİYET</span>
+        <div id="reminderText" style="font-size:14px; font-weight:600; margin-top:2px;">"Bugününü dünden daha hayırlı kıl."</div>
+      </div>
+      <button class="btn btn-secondary" style="padding:6px 12px; font-size:12px;" onclick="setReminder()">Düzenle</button>
+    </div>
+
+    <!-- Sekmeler -->
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('takvim', event)">📅 Plan & Takvim</button>
+      <button class="tab" onclick="showTab('bahce', event)">🌸 Çiçek Bahçem</button>
+      <button class="tab" onclick="showTab('dukkan', event)">🛒 Büyük Pazar</button>
+      <button class="tab" onclick="showTab('geribildirim', event)">💬 Geri Bildirim</button>
+      <button class="tab" onclick="showTab('ayarlar', event)">⚙️ Ayarlar & Yedek</button>
+      <button class="tab hidden" id="tabAdminBtn" onclick="showTab('admin', event)">🔒 Admin Paneli</button>
+    </div>
+
+    <!-- TAKVİM & GÖREVLER -->
+    <div class="card" id="p-takvim">
+      <div class="breadcrumb" id="calBreadcrumb"></div>
+      <div id="calGridContainer"></div>
+
+      <!-- Hedef -->
+      <div style="background:var(--surface-subtle); border:1.5px solid var(--border); padding:16px; border-radius:12px; margin:16px 0;">
+        <h4 id="calNodeTitle" style="margin-bottom:8px; font-size:14px;">Hedef</h4>
+        <input id="calGoalInput" placeholder="Bu dönem için bir hedef / niyet yaz...">
+        <button class="btn btn-primary" onclick="saveCalGoal()" style="margin-top:10px;">Hedefi Kaydet</button>
+      </div>
+
+      <!-- Görevler -->
+      <h4 style="margin-bottom:6px; font-size:15px;" id="taskSectionTitle">Planlanan Görevler</h4>
+      <div class="task-form">
+        <input id="taskTxt" placeholder="Yeni görev / plan ekle..." onkeydown="if(event.key==='Enter') addTask()">
+        <select id="taskCat">
+          <option value="🍓 Çilek">🍓 Çilek (Kişisel)</option>
+          <option value="🫒 Zeytin">🫒 Zeytin (İbadet/Ruhsal)</option>
+          <option value="🌴 Hurma">🌴 Hurma (İlim/Okuma)</option>
+          <option value="🍇 İncir">🍇 İncir (İş/Proje)</option>
+          <option value="🍎 Elma">🍎 Elma (Sağlık/Spor)</option>
+          <option value="🌾 Nar">🌾 Nar (Genel/Diğer)</option>
+        </select>
+        <select id="taskDiff">
+          <option value="1">🌼 Kolay (10 XP / Papatya)</option>
+          <option value="2">🌷 Orta (25 XP / Lale)</option>
+          <option value="3">🌻 Zor (50 XP / Ayçiçeği)</option>
+          <option value="4">🌹 Çok Zor (75 XP / Gül)</option>
+          <option value="5">🌺 Efsane (100 XP / Orkide)</option>
+        </select>
+        <button class="btn btn-primary" onclick="addTask()">Ekle</button>
+      </div>
+      <div id="taskList"></div>
+    </div>
+
+    <!-- BAHÇE -->
+    <div class="card hidden" id="p-bahce">
+      <h3 style="margin-bottom:6px;">🌸 Hasat & Çiçek Bahçesi</h3>
+      <p style="font-size:13px; color:var(--text2); margin-bottom:14px;">Görevlerden açan ve pazardan aldığın özel tohumları burada sergile.</p>
+      
+      <div class="garden-filter">
+        <button class="btn btn-primary" id="g-flt-gunluk" onclick="filterGarden('gunluk')">☀️ Günlük Bahçe</button>
+        <button class="btn btn-secondary" id="g-flt-haftalik" onclick="filterGarden('haftalik')">📅 Haftalık Bahçe</button>
+        <button class="btn btn-secondary" id="g-flt-aylik" onclick="filterGarden('aylik')">🗓️ Aylık Bahçe</button>
+        <button class="btn btn-secondary" id="g-flt-yillik" onclick="filterGarden('yillik')">🎯 Yıllık Bahçe</button>
+      </div>
+      <div class="garden-grid" id="gardenGrid"></div>
+    </div>
+
+    <!-- DÜKKAN -->
+    <div class="card hidden" id="p-dukkan">
+      <h3 style="margin-bottom:6px;">🛒 Büyük Pazar</h3>
+      <p style="font-size:13px; color:var(--text2); margin-bottom:16px;">Biriktirdiğin altınlarla belirgin temalar al, nadir tohumlar ek veya özel güç iksirleri kullan!</p>
+
+      <div class="shop-section-title">🎨 Belirgin Temalar & Arka Planlar</div>
+      <div class="shop-grid" id="themeShopGrid"></div>
+
+      <div class="shop-section-title">✨ Özel Tohumlar & Efsanevi Çiçekler</div>
+      <div class="shop-grid" id="flowerShopGrid"></div>
+
+      <div class="shop-section-title">⚡ Özel Güçler & İksirler</div>
+      <div class="shop-grid" id="powerShopGrid"></div>
+
+      <div style="margin-top:24px; padding:16px; border:1.5px dashed var(--border); border-radius:12px; background:var(--surface-subtle);">
+        <h4 style="margin-bottom:8px;">🖼️ Kendi Özel Resim URL'ni Kullan</h4>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input id="customBgUrl" placeholder="https://ornek.com/resim.jpg" style="flex:1;">
+          <button class="btn btn-primary" onclick="setCustomBg()">Uygula</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GERİ BİLDİRİM -->
+    <div class="card hidden" id="p-geribildirim">
+      <h3 style="margin-bottom:8px;">💬 Görüş ve Geri Bildirim</h3>
+      <p style="font-size:13px; color:var(--text2); margin-bottom:14px;">Uygulama hakkındaki önerilerini veya hata bildirimlerini doğrudan iletebilirsin.</p>
+      <textarea id="feedbackText" rows="4" placeholder="Mesajınızı buraya yazın..."></textarea>
+      <button class="btn btn-primary" style="margin-top:10px;" onclick="sendFeedback()">Admin'e Gönder</button>
+    </div>
+
+    <!-- AYARLAR & YEDEK -->
+    <div class="card hidden" id="p-ayarlar">
+      <h3 style="margin-bottom:14px;">⚙️ Hesap ve Veri Yönetimi</h3>
+      
+      <div style="margin-bottom:20px;">
+        <h4 style="margin-bottom:8px; font-size:14px;">🔐 Şifre Değiştir</h4>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input id="newPass" type="password" placeholder="Yeni şifre" style="flex:1;">
+          <button class="btn btn-primary" onclick="changeMyPassword()">Güncelle</button>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="margin-bottom:8px; font-size:14px;">💾 JSON Veri Yedekleme</h4>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary" style="flex:1;" onclick="exportData()">⬇️ Yedeği İndir</button>
+          <label class="btn btn-secondary" style="flex:1; cursor:pointer;">
+            ⬆️ Yedeği Yükle <input type="file" accept=".json" style="display:none;" onchange="importData(event)">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN PANELİ -->
+    <div class="card hidden" id="p-admin">
+      <h3 style="margin-bottom:6px;">🔒 Yönetici (Admin) Konsolu</h3>
+      <p style="font-size:13px; color:var(--text2); margin-bottom:16px;">Kullanıcıların tüm görevlerini incele, altın ver, çiçeklerini sil veya şifreleri düzenle.</p>
+      
+      <h4 style="margin-top:16px;">👥 Kullanıcı Yönetimi & Altın Verme</h4>
+      <div style="overflow-x:auto;">
+        <table id="adminUsersTable">
+          <thead>
+            <tr><th>Kullanıcı</th><th>Şifre</th><th>Altın</th><th>Altın Ekle/Çıkar</th><th>İşlemler</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h4 style="margin-top:28px; margin-bottom:10px;">📋 Kullanıcı Görevleri & Çiçekleri</h4>
+      <div id="adminUserTasksBox"></div>
+
+      <h4 style="margin-top:28px;">📬 Gelen Geri Bildirimler</h4>
+      <div id="adminFeedbacks" style="margin-top:10px;"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEYS = {
+    USERS: "gb_core_users_db",
+    SESS: "gb_core_active_session",
+    FB: "gb_core_feedbacks_db"
+  };
+
+  const ADMIN_USER = "admin";
+  const FLOWERS = { 1:'🌼', 2:'🌷', 3:'🌻', 4:'🌹', 5:'🌺' };
+  const FLOWER_XP = { 1:10, 2:25, 3:50, 4:75, 5:100 };
+  const MONTH_NAMES = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+
+  const THEME_ITEMS = [
+    { id: 'cyberpunk', name: '⚡ Neon Siberpunk', price: 250, themeClass: 'theme-cyberpunk', url: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80' },
+    { id: 'sunset', name: '🌅 Gün Batımı Çölü', price: 200, themeClass: 'theme-sunset', url: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1200&q=80' },
+    { id: 'cini', name: '🕌 Selçuklu & Çini Mavisi', price: 220, themeClass: 'theme-cini', url: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1200&q=80' },
+    { id: 'space', name: '🌌 Derin Uzay Galaksisi', price: 150, themeClass: 'theme-space', url: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=1200&q=80' },
+    { id: 'nature', name: '🌲 Zümrüt Ormanı', price: 120, themeClass: 'theme-nature', url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80' },
+    { id: 'aksa', name: '🕌 Kubbet-üs Sahra Altını', price: 200, themeClass: 'theme-aksa', url: 'https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=80' },
+    { id: 'default', name: '🌱 Sade Varsayılan', price: 0, themeClass: '', url: '' }
+  ];
+
+  const SPECIAL_FLOWERS = [
+    { id: 'gold_rose', name: '⚜️ Altın Gül Tohumu', icon: '🥀', price: 100, desc: 'Efsanevi altın ışıltılı gül.' },
+    { id: 'lotus', name: '🪷 Cennet Nilüferi', icon: '🪷', price: 80, desc: 'Ruhsal huzur veren nadir çiçek.' },
+    { id: 'glow_shroom', name: '🍄 Işıldayan Mantar', icon: '🍄', price: 60, desc: 'Karanlıkta parlayan sihirli bitki.' },
+    { id: 'crystal', name: '💎 Kristal Orkide', icon: '💎', price: 150, desc: 'Saf kristalden oluşan elmas bitki.' },
+    { id: 'fire_tulip', name: '🔥 Ateş Lalesi', icon: '🔥', price: 120, desc: 'Sönmeyen motivasyon alevi.' }
+  ];
+
+  const POWER_ITEMS = [
+    { id: 'potion_xp', name: '🧪 2x XP İksiri (1 Saat)', price: 75, desc: '1 saat boyunca görevlerden 2 kat XP kazandırır.' },
+    { id: 'gold_magnet', name: '🧲 Altın Mıknatısı', price: 90, desc: 'Sonraki 5 görevde ekstra +15 altın verir.' },
+    { id: 'rain', name: '💧 Bereket Yağmuru', price: 110, desc: 'Tüm bahçeyi anında sular ve anında +100 XP verir.' }
+  ];
+
+  let isLogin = true;
+  let curUser = null;
+  let curGardenFilter = 'gunluk';
+
+  // 2026 BAŞLANGIÇ AYARLARI
+  let calState = {
+    level: 'year',
+    year: 2026,
+    month: 7, // Ağustos (0-indeksli)
+    week: 3,
+    day: 19
+  };
+
+  function migrateOldVersions() {
+    let currentUsers = {};
+    try {
+      currentUsers = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS)) || {};
+    } catch(e) { currentUsers = {}; }
+
+    const oldKeys = ["gb_users_db_v3", "gb_users_db_v2", "gb_users_db_v1", "gb_users_v1", "lt_users_v1"];
+    oldKeys.forEach(k => {
+      try {
+        const oldData = JSON.parse(localStorage.getItem(k));
+        if (oldData && typeof oldData === 'object') {
+          for (let u in oldData) {
+            if (!currentUsers[u]) {
+              currentUsers[u] = sanitizeUserData(oldData[u]);
+            } else {
+              currentUsers[u] = mergeUserData(currentUsers[u], oldData[u]);
+            }
+          }
+        }
+      } catch(e){}
+    });
+
+    localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(currentUsers));
+  }
+
+  function sanitizeUserData(u) {
+    if (!u) u = {};
+    return {
+      pass: u.pass || "123456",
+      gold: typeof u.gold === 'number' ? u.gold : 150,
+      xp: u.xp || 0,
+      level: u.level || 1,
+      reminder: u.reminder || "Bugününü dünden daha hayırlı kıl.",
+      goals: u.goals || {},
+      tasks: u.tasks || {},
+      gardenHistory: Array.isArray(u.gardenHistory) ? u.gardenHistory : (Array.isArray(u.garden) ? u.garden.map(g => ({ flower: g, cat: '🌱 Genel', date: '2026-08-19' })) : []),
+      ownedThemes: Array.isArray(u.ownedThemes) ? u.ownedThemes : ['default'],
+      activeTheme: u.activeTheme || u.theme || 'default',
+      activeBg: u.activeBg || '',
+      activeBuffs: u.activeBuffs || { doubleXpUntil: 0, goldMagnetCharges: 0 }
+    };
+  }
+
+  function mergeUserData(current, old) {
+    const merged = sanitizeUserData(current);
+    const sanitizedOld = sanitizeUserData(old);
+
+    for (let tKey in sanitizedOld.tasks) {
+      if (!merged.tasks[tKey]) merged.tasks[tKey] = sanitizedOld.tasks[tKey];
+    }
+    for (let gKey in sanitizedOld.goals) {
+      if (!merged.goals[gKey]) merged.goals[gKey] = sanitizedOld.goals[gKey];
+    }
+    if (sanitizedOld.gardenHistory && sanitizedOld.gardenHistory.length > 0 && merged.gardenHistory.length === 0) {
+      merged.gardenHistory = sanitizedOld.gardenHistory;
+    }
+    return merged;
+  }
+
+  function getUsers() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS)) || {};
+    } catch(e){ return {}; }
+  }
+
+  function setUsers(u) {
+    localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(u));
+  }
+
+  function getFeedbacks() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.FB)) || [];
+    } catch(e){ return []; }
+  }
+
+  function setFeedbacks(f) {
+    localStorage.setItem(STORAGE_KEYS.FB, JSON.stringify(f));
+  }
+
+  function defUserData() {
+    return sanitizeUserData({});
+  }
+
+  function toast(t) {
+    const el = document.getElementById("toast");
+    el.textContent = t; el.classList.add("show");
+    setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function initAdmin() {
+    migrateOldVersions();
+    const us = getUsers();
+    if (!us[ADMIN_USER]) {
+      us[ADMIN_USER] = defUserData();
+      us[ADMIN_USER].pass = "admin123";
+      setUsers(us);
+    }
+  }
+
+  function toggleAuth() {
+    isLogin = !isLogin;
+    document.getElementById("aBtn").textContent = isLogin ? "Giriş Yap" : "Hesap Oluştur";
+    document.getElementById("authSub").textContent = isLogin ? "Giriş Yap" : "Yeni Hesap Oluştur";
+    document.getElementById("aToggle").textContent = isLogin ? "Hesabın yok mu? Kaydol" : "Zaten hesabın var mı? Giriş Yap";
+    document.getElementById("aErr").textContent = "";
+  }
+
+  function doAuth() {
+    const u = document.getElementById("aUser").value.trim().toLowerCase();
+    const p = document.getElementById("aPass").value;
+    const err = document.getElementById("aErr");
+    if (!u || !p) { err.textContent = "Kullanıcı adı ve şifre gereklidir."; return; }
+
+    initAdmin();
+    const us = getUsers();
+
+    if (isLogin) {
+      if (!us[u]) { err.textContent = "Kullanıcı bulunamadı."; return; }
+      if (us[u].pass !== p) { err.textContent = "Şifre hatalı."; return; }
+      curUser = u; localStorage.setItem(STORAGE_KEYS.SESS, u); enterApp();
+    } else {
+      if (us[u]) { err.textContent = "Bu kullanıcı adı zaten kayıtlı."; return; }
+      us[u] = defUserData();
+      us[u].pass = p;
+      setUsers(us);
+      curUser = u; localStorage.setItem(STORAGE_KEYS.SESS, u);
+      toast("Hesap açıldı. Bismillah!");
+      enterApp();
+    }
+  }
+
+  function logout() {
+    curUser = null; localStorage.removeItem(STORAGE_KEYS.SESS);
+    document.getElementById("appPage").classList.add("hidden");
+    document.getElementById("authPage").classList.remove("hidden");
+    document.body.className = '';
+    document.body.style.backgroundImage = 'none';
+  }
+
+  function enterApp() {
+    document.getElementById("authPage").classList.add("hidden");
+    document.getElementById("appPage").classList.remove("hidden");
+    document.getElementById("uName").textContent = curUser;
+    
+    const isAdmin = curUser === ADMIN_USER;
+    document.getElementById("tabAdminBtn").classList.toggle("hidden", !isAdmin);
+
+    loadUserScreen();
+  }
+
+  function loadUserScreen() {
+    const us = getUsers();
+    if (!us[curUser]) us[curUser] = defUserData();
+    const uData = sanitizeUserData(us[curUser]);
+    us[curUser] = uData;
+    setUsers(us);
+
+    document.getElementById("uGold").textContent = uData.gold;
+    document.getElementById("reminderText").textContent = `"${uData.reminder || 'Bugününü dünden daha hayırlı kıl.'}"`;
+
+    applyThemeClass(uData.activeTheme, uData.activeBg);
+    renderActiveBuffs();
+    renderCalendarHierarchy();
+    filterGarden(curGardenFilter);
+    renderShops();
+    if (curUser === ADMIN_USER) renderAdmin();
+  }
+
+  function applyThemeClass(themeId, customUrl) {
+    const found = THEME_ITEMS.find(t => t.id === themeId);
+    document.body.className = found ? found.themeClass : '';
+    
+    if (customUrl) {
+      document.body.style.backgroundImage = `url('${customUrl}')`;
+    } else if (found && found.url) {
+      document.body.style.backgroundImage = `url('${found.url}')`;
+    } else {
+      document.body.style.backgroundImage = 'none';
+    }
+  }
+
+  function renderActiveBuffs() {
+    const us = getUsers();
+    const uData = us[curUser] || defUserData();
+    const container = document.getElementById("activeBuffsContainer");
+    let html = "";
+
+    const now = Date.now();
+    if (uData.activeBuffs && uData.activeBuffs.doubleXpUntil > now) {
+      const minLeft = Math.ceil((uData.activeBuffs.doubleXpUntil - now) / 60000);
+      html += `<span class="active-buff-badge">⚡ 2x XP Aktif (${minLeft} dk kaldı)</span>`;
+    }
+    if (uData.activeBuffs && uData.activeBuffs.goldMagnetCharges > 0) {
+      html += `<span class="active-buff-badge">🧲 Altın Mıknatısı (${uData.activeBuffs.goldMagnetCharges} görev)</span>`;
+    }
+
+    container.innerHTML = html;
+  }
+
+  function setReminder() {
+    const r = prompt("Günün hatırlatıcısını / niyetini yaz:", document.getElementById("reminderText").textContent.replace(/"/g, ''));
+    if (r !== null && r.trim() !== '') {
+      const us = getUsers();
+      us[curUser].reminder = r.trim();
+      setUsers(us);
+      loadUserScreen();
+      toast("Hatırlatıcı güncellendi!");
+    }
+  }
+
+  function getCalKey() {
+    if (calState.level === 'year') return `${calState.year}`;
+    if (calState.level === 'month') return `${calState.year}-M${calState.month + 1}`;
+    if (calState.level === 'week') return `${calState.year}-M${calState.month + 1}-W${calState.week}`;
+    const dPad = String(calState.day).padStart(2, '0');
+    const mPad = String(calState.month + 1).padStart(2, '0');
+    return `${calState.year}-${mPad}-${dPad}`;
+  }
+
+  function getCalTitle() {
+    if (calState.level === 'year') return `${calState.year} Yılı`;
+    if (calState.level === 'month') return `${calState.year} ${MONTH_NAMES[calState.month]} Ayı`;
+    if (calState.level === 'week') return `${calState.year} ${MONTH_NAMES[calState.month]} - ${calState.week}. Hafta`;
+    return `${calState.year}.${String(calState.month + 1).padStart(2, '0')}.${String(calState.day).padStart(2, '0')}`;
+  }
+
+  function setCalLevel(lvl) {
+    calState.level = lvl;
+    renderCalendarHierarchy();
+  }
+
+  function renderCalendarHierarchy() {
+    const us = getUsers();
+    const uData = us[curUser] || defUserData();
+    if (!uData.goals) uData.goals = {};
+    if (!uData.tasks) uData.tasks = {};
+
+    const bc = document.getElementById("calBreadcrumb");
+    let html = `<span onclick="setCalLevel('year')">Yıllar</span>`;
+    if (calState.level !== 'year') html += ` ❯ <span onclick="setCalLevel('month')">${calState.year}</span>`;
+    if (calState.level === 'week' || calState.level === 'day') html += ` ❯ <span onclick="setCalLevel('week')">${MONTH_NAMES[calState.month]}</span>`;
+    if (calState.level === 'day') html += ` ❯ <span>${calState.week}. Hafta (${calState.day} ${MONTH_NAMES[calState.month]})</span>`;
+    bc.innerHTML = html;
+
+    const container = document.getElementById("calGridContainer");
+    const currentKey = getCalKey();
+
+    // 2026'DAN BAŞLAYAN YIL LİSTESİ
+    if (calState.level === 'year') {
+      const years = [2026, 2027, 2028, 2029];
+      container.innerHTML = `<div class="calendar-grid">` +
+        years.map(y => `<div class="cal-cell ${y === calState.year ? 'active-node' : ''}" onclick="selectYear(${y})">
+          <div>${y}</div>${uData.goals[`${y}`] ? '<div class="cal-dot"></div>' : ''}
+        </div>`).join('') + `</div>`;
+    } 
+    else if (calState.level === 'month') {
+      container.innerHTML = `<div class="calendar-grid">` +
+        MONTH_NAMES.map((mName, idx) => {
+          const key = `${calState.year}-M${idx + 1}`;
+          return `<div class="cal-cell ${idx === calState.month ? 'active-node' : ''}" onclick="selectMonth(${idx})">
+            <div>${mName}</div>${uData.goals[key] ? '<div class="cal-dot"></div>' : ''}
+          </div>`;
+        }).join('') + `</div>`;
+    } 
+    else if (calState.level === 'week') {
+      const weeks = [1, 2, 3, 4, 5];
+      container.innerHTML = `<div class="calendar-grid">` +
+        weeks.map(w => {
+          const key = `${calState.year}-M${calState.month + 1}-W${w}`;
+          return `<div class="cal-cell ${w === calState.week ? 'active-node' : ''}" onclick="selectWeek(${w})">
+            <div>${w}. Hafta</div>${uData.goals[key] ? '<div class="cal-dot"></div>' : ''}
+          </div>`;
+        }).join('') + `</div>`;
+    } 
+    else if (calState.level === 'day') {
+      const daysInMonth = new Date(calState.year, calState.month + 1, 0).getDate();
+      const startDay = (calState.week - 1) * 7 + 1;
+      const endDay = Math.min(daysInMonth, calState.week * 7);
+      
+      let dayList = [];
+      for (let d = startDay; d <= endDay; d++) dayList.push(d);
+
+      container.innerHTML = `<div class="calendar-grid days-grid">` +
+        dayList.map(d => {
+          const dKey = `${calState.year}-${String(calState.month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          return `<div class="cal-cell ${d === calState.day ? 'active-node' : ''}" onclick="selectDay(${d})">
+            <div>${d} ${MONTH_NAMES[calState.month]}</div>${uData.goals[dKey] ? '<div class="cal-dot"></div>' : ''}
+          </div>`;
+        }).join('') + `</div>`;
+    }
+
+    document.getElementById("calNodeTitle").textContent = `${getCalTitle()} Hedefi`;
+    document.getElementById("calGoalInput").value = uData.goals[currentKey] || '';
+    document.getElementById("taskSectionTitle").textContent = `${getCalTitle()} Plan ve Görevleri`;
+
+    renderTasks();
+  }
+
+  function selectYear(y) { calState.year = y; calState.level = 'month'; renderCalendarHierarchy(); }
+  function selectMonth(m) { calState.month = m; calState.level = 'week'; renderCalendarHierarchy(); }
+  function selectWeek(w) { calState.week = w; calState.level = 'day'; calState.day = (w - 1) * 7 + 1; renderCalendarHierarchy(); }
+  function selectDay(d) { calState.day = d; renderCalendarHierarchy(); }
+
+  function saveCalGoal() {
+    const us = getUsers();
+    const key = getCalKey();
+    if (!us[curUser].goals) us[curUser].goals = {};
+    us[curUser].goals[key] = document.getElementById("calGoalInput").value.trim();
+    setUsers(us);
+    toast("Hedef kaydedildi!");
+    renderCalendarHierarchy();
+  }
+
+  function addTask() {
+    const txt = document.getElementById("taskTxt").value.trim();
+    if (!txt) return;
+    const cat = document.getElementById("taskCat").value;
+    const diff = parseInt(document.getElementById("taskDiff").value);
+    const key = getCalKey();
+
+    const us = getUsers();
+    if (!us[curUser].tasks) us[curUser].tasks = {};
+    if (!us[curUser].tasks[key]) us[curUser].tasks[key] = [];
+
+    us[curUser].tasks[key].push({
+      id: Date.now(),
+      text: txt,
+      cat: cat,
+      diff: diff,
+      done: false
+    });
+
+    setUsers(us);
+    document.getElementById("taskTxt").value = "";
+    renderTasks();
+  }
+
+  function toggleTask(id) {
+    const us = getUsers();
+    const key = getCalKey();
+    const list = us[curUser].tasks[key] || [];
+    const t = list.find(x => x.id === id);
+    if (!t) return;
+
+    t.done = !t.done;
+    const dStr = `${calState.year}-${String(calState.month + 1).padStart(2, '0')}-${String(calState.day).padStart(2, '0')}`;
+    const wStr = `${calState.year}-M${calState.month + 1}-W${calState.week}`;
+    const mStr = `${calState.year}-M${calState.month + 1}`;
+    const yStr = `${calState.year}`;
+
+    if (t.done) {
+      let xp = FLOWER_XP[t.diff];
+      let g = Math.floor(xp / 10);
+
+      const now = Date.now();
+      if (us[curUser].activeBuffs && us[curUser].activeBuffs.doubleXpUntil > now) {
+        xp *= 2;
+      }
+      if (us[curUser].activeBuffs && us[curUser].activeBuffs.goldMagnetCharges > 0) {
+        g += 15;
+        us[curUser].activeBuffs.goldMagnetCharges--;
+      }
+
+      us[curUser].xp += xp;
+      us[curUser].gold += g;
+
+      if (!us[curUser].gardenHistory) us[curUser].gardenHistory = [];
+      us[curUser].gardenHistory.push({
+        taskId: t.id,
+        flower: FLOWERS[t.diff],
+        cat: t.cat,
+        level: calState.level,
+        date: dStr,
+        week: wStr,
+        month: mStr,
+        year: yStr
+      });
+
+      toast(`+${xp} XP & +${g} 🪙 Hasat Yapıldı!`);
+    } else {
+      const xp = FLOWER_XP[t.diff];
+      us[curUser].xp = Math.max(0, us[curUser].xp - xp);
+      us[curUser].gold = Math.max(0, us[curUser].gold - Math.floor(xp / 10));
+      us[curUser].gardenHistory = us[curUser].gardenHistory.filter(x => x.taskId !== t.id);
+    }
+
+    setUsers(us);
+    loadUserScreen();
+  }
+
+  function deleteTask(id) {
+    const us = getUsers();
+    const key = getCalKey();
+    if (!us[curUser].tasks || !us[curUser].tasks[key]) return;
+    
+    us[curUser].tasks[key] = us[curUser].tasks[key].filter(x => x.id !== id);
+    if (us[curUser].gardenHistory) {
+      us[curUser].gardenHistory = us[curUser].gardenHistory.filter(x => x.taskId !== id);
+    }
+    setUsers(us);
+    loadUserScreen();
+  }
+
+  function renderTasks() {
+    const us = getUsers();
+    const key = getCalKey();
+    const listEl = document.getElementById("taskList");
+    const tasks = (us[curUser].tasks && us[curUser].tasks[key]) ? us[curUser].tasks[key] : [];
+
+    listEl.innerHTML = tasks.map(t => `
+      <div class="task">
+        <div class="chk ${t.done ? 'on' : ''}" onclick="toggleTask(${t.id})">${t.done ? '✓' : ''}</div>
+        <span style="font-size:18px;">${FLOWERS[t.diff]}</span>
+        <span class="cat-tag">${t.cat}</span>
+        <span style="flex:1; text-decoration:${t.done ? 'line-through' : ''}; opacity:${t.done ? 0.6 : 1}; font-weight:500;">${t.text}</span>
+        <button class="del-btn" onclick="deleteTask(${t.id})">×</button>
+      </div>
+    `).join('') || `<div style="color:var(--text2); font-size:13px; padding:8px 0;">Bu seçime ait henüz plan/görev yok.</div>`;
+  }
+
+  function filterGarden(type) {
+    curGardenFilter = type;
+    ['gunluk','haftalik','aylik','yillik'].forEach(s => {
+      const b = document.getElementById("g-flt-" + s);
+      b.className = (s === type) ? 'btn btn-primary' : 'btn btn-secondary';
+    });
+
+    const us = getUsers();
+    const history = us[curUser].gardenHistory || [];
+
+    const dStr = `${calState.year}-${String(calState.month + 1).padStart(2, '0')}-${String(calState.day).padStart(2, '0')}`;
+    const wStr = `${calState.year}-M${calState.month + 1}-W${calState.week}`;
+    const mStr = `${calState.year}-M${calState.month + 1}`;
+    const yStr = `${calState.year}`;
+
+    let filtered = [];
+    if (type === 'gunluk') filtered = history.filter(h => h.date === dStr);
+    if (type === 'haftalik') filtered = history.filter(h => h.week === wStr);
+    if (type === 'aylik') filtered = history.filter(h => h.month === mStr);
+    if (type === 'yillik') filtered = history.filter(h => h.year === yStr);
+
+    const grid = document.getElementById("gardenGrid");
+    grid.innerHTML = filtered.map(f => `
+      <div class="garden-slot">
+        <div>${f.flower}</div>
+        <span>${f.cat ? f.cat.split(' ')[0] : 'Özel'}</span>
+        <span style="font-size:9px; color:var(--text2); opacity:0.8;">${f.date ? f.date.split('-')[2] + '.' + f.date.split('-')[1] : ''}</span>
+      </div>
+    `).join('') || `<div style="grid-column:1/-1; color:var(--text2); font-size:13px;">Bu periyoda ait açan çiçek bulunamadı.</div>`;
+  }
+
+  function renderShops() {
+    const us = getUsers();
+    const uData = us[curUser] || defUserData();
+
+    document.getElementById("themeShopGrid").innerHTML = THEME_ITEMS.map(i => {
+      const isOwned = uData.ownedThemes && uData.ownedThemes.includes(i.id);
+      const isActive = uData.activeTheme === i.id;
+      return `
+        <div class="shop-item">
+          ${i.url ? `<img src="${i.url}" class="shop-img">` : `<div style="height:95px; display:flex; align-items:center; justify-content:center; background:var(--border); border-radius:8px; margin-bottom:8px; font-weight:700;">Varsayılan</div>`}
+          <div style="font-weight:800;">${i.name}</div>
+          <div style="color:var(--gold); font-weight:800; margin:6px 0;">${i.price > 0 ? '🪙 ' + i.price : 'Ücretsiz'}</div>
+          <button class="btn ${isActive ? 'btn-primary' : 'btn-secondary'}" onclick="buyOrApplyTheme('${i.id}', ${i.price})">
+            ${isActive ? 'Kullanılıyor' : (isOwned ? 'Temayı Uygula' : 'Satın Al')}
+          </button>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById("flowerShopGrid").innerHTML = SPECIAL_FLOWERS.map(f => `
+      <div class="shop-item">
+        <div style="font-size:36px; margin-bottom:6px;">${f.icon}</div>
+        <div style="font-weight:800;">${f.name}</div>
+        <div style="font-size:12px; color:var(--text2); margin:4px 0;">${f.desc}</div>
+        <div style="color:var(--gold); font-weight:800; margin:6px 0;">🪙 ${f.price}</div>
+        <button class="btn btn-primary" onclick="buySpecialFlower('${f.id}', '${f.icon}', ${f.price}, '${f.name}')">Bahçeye Ek</button>
+      </div>
+    `).join('');
+
+    document.getElementById("powerShopGrid").innerHTML = POWER_ITEMS.map(p => `
+      <div class="shop-item">
+        <div style="font-size:32px; margin-bottom:6px;">⚡</div>
+        <div style="font-weight:800;">${p.name}</div>
+        <div style="font-size:12px; color:var(--text2); margin:4px 0;">${p.desc}</div>
+        <div style="color:var(--gold); font-weight:800; margin:6px 0;">🪙 ${p.price}</div>
+        <button class="btn btn-secondary" style="border-color:var(--primary); font-weight:800;" onclick="buyPower('${p.id}', ${p.price})">Satın Al & Aktif Et</button>
+      </div>
+    `).join('');
+  }
+
+  function buyOrApplyTheme(id, price) {
+    const us = getUsers();
+    const u = us[curUser];
+    if (!u.ownedThemes) u.ownedThemes = ['default'];
+
+    if (u.ownedThemes.includes(id)) {
+      u.activeTheme = id;
+      u.activeBg = '';
+      setUsers(us);
+      loadUserScreen();
+      toast("Tema uygulandı!");
+      return;
+    }
+
+    if (u.gold < price) { toast("Yetersiz altın!"); return; }
+    u.gold -= price;
+    u.ownedThemes.push(id);
+    u.activeTheme = id;
+    u.activeBg = '';
+    setUsers(us);
+    loadUserScreen();
+    toast("Tema satın alındı ve uygulandı!");
+  }
+
+  function buySpecialFlower(id, icon, price, name) {
+    const us = getUsers();
+    const u = us[curUser];
+    if (u.gold < price) { toast("Yetersiz altın!"); return; }
+
+    u.gold -= price;
+    if (!u.gardenHistory) u.gardenHistory = [];
+
+    const now = new Date();
+    const dStr = now.toISOString().split('T')[0];
+    const wStr = `${now.getFullYear()}-M${now.getMonth() + 1}-W${Math.ceil(now.getDate() / 7)}`;
+    const mStr = `${now.getFullYear()}-${now.getMonth() + 1}`;
+    const yStr = `${now.getFullYear()}`;
+
+    u.gardenHistory.push({
+      taskId: 'sp_' + Date.now(),
+      flower: icon,
+      cat: '✨ Özel Tohum',
+      level: 'day',
+      date: dStr,
+      week: wStr,
+      month: mStr,
+      year: yStr
+    });
+
+    setUsers(us);
+    loadUserScreen();
+    toast(`${name} satın alındı ve bahçene ekildi!`);
+  }
+
+  function buyPower(id, price) {
+    const us = getUsers();
+    const u = us[curUser];
+    if (u.gold < price) { toast("Yetersiz altın!"); return; }
+
+    u.gold -= price;
+    if (!u.activeBuffs) u.activeBuffs = { doubleXpUntil: 0, goldMagnetCharges: 0 };
+
+    if (id === 'potion_xp') {
+      u.activeBuffs.doubleXpUntil = Date.now() + (60 * 60 * 1000);
+      toast("2x XP İksiri aktif edildi (1 Saat)!");
+    } else if (id === 'gold_magnet') {
+      u.activeBuffs.goldMagnetCharges = (u.activeBuffs.goldMagnetCharges || 0) + 5;
+      toast("Altın Mıknatısı aktif! Sonraki 5 görevde +15 altın!");
+    } else if (id === 'rain') {
+      u.xp += 100;
+      toast("Bereketli Yağmur yağdı! +100 XP kazanıldı!");
+    }
+
+    setUsers(us);
+    loadUserScreen();
+  }
+
+  function setCustomBg() {
+    const url = document.getElementById("customBgUrl").value.trim();
+    if (!url) return;
+    const us = getUsers();
+    us[curUser].activeBg = url;
+    setUsers(us);
+    loadUserScreen();
+    toast("Özel arka plan uygulandı!");
+  }
+
+  function sendFeedback() {
+    const txt = document.getElementById("feedbackText").value.trim();
+    if (!txt) return;
+    const fb = getFeedbacks();
+    fb.push({
+      user: curUser,
+      msg: txt,
+      date: new Date().toLocaleString('tr-TR')
+    });
+    setFeedbacks(fb);
+    document.getElementById("feedbackText").value = "";
+    toast("Geri bildiriminiz iletildi. Teşekkürler!");
+  }
+
+  function changeMyPassword() {
+    const p = document.getElementById("newPass").value;
+    if (!p || p.length < 4) { toast("Şifre en az 4 karakter olmalıdır."); return; }
+    const us = getUsers();
+    us[curUser].pass = p;
+    setUsers(us);
+    document.getElementById("newPass").value = "";
+    toast("Şifreniz güncellendi!");
+  }
+
+  function renderAdmin() {
+    const us = getUsers();
+    const tbody = document.querySelector("#adminUsersTable tbody");
+    tbody.innerHTML = "";
+
+    for (let u in us) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><b>${u}</b></td>
+        <td><input type="text" value="${us[u].pass}" id="pass-${u}" style="padding:4px 8px; font-size:12px; width:90px;"></td>
+        <td><span style="color:var(--gold); font-weight:800;">🪙 ${us[u].gold || 0}</span></td>
+        <td>
+          <div style="display:flex; gap:4px; align-items:center;">
+            <input type="number" id="addGold-${u}" placeholder="Miktar" style="width:70px; padding:4px 6px; font-size:12px;">
+            <button class="btn btn-primary" style="padding:4px 8px; font-size:11px;" onclick="adminAddGold('${u}')">+ Ver</button>
+          </div>
+        </td>
+        <td style="display:flex; gap:6px;">
+          <button class="btn btn-secondary" style="padding:4px 8px; font-size:11px;" onclick="adminSavePass('${u}')">Şifre Kaydet</button>
+          <button class="btn btn-danger" style="padding:4px 8px; font-size:11px;" onclick="adminResetUser('${u}')">Sil</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    }
+
+    const tasksContainer = document.getElementById("adminUserTasksBox");
+    let tasksHtml = "";
+
+    for (let u in us) {
+      const uData = us[u] || {};
+      const uTasks = uData.tasks || {};
+      const uGarden = uData.gardenHistory || [];
+
+      tasksHtml += `
+        <div style="background:var(--surface-subtle); border:1.5px solid var(--border); border-radius:12px; padding:16px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
+            <h4 style="font-size:15px;">👤 ${u} <span style="font-size:12px; color:var(--text2); font-weight:normal;">(Seviye ${uData.level || 1} • ${uData.xp || 0} XP)</span></h4>
+            <button class="btn btn-danger" style="padding:4px 8px; font-size:11px;" onclick="adminClearFlowers('${u}')">🌸 Tüm Çiçeklerini Sıfırla</button>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <div style="font-size:11px; font-weight:800; color:var(--text2); margin-bottom:4px; text-transform:uppercase;">Bahçesindeki Çiçekler (${uGarden.length})</div>
+            <div>
+              ${uGarden.map((g, idx) => `
+                <span style="display:inline-flex; align-items:center; gap:4px; background:var(--border); padding:4px 8px; border-radius:8px; font-size:12px; margin:2px;">
+                  ${g.flower} ${g.cat ? g.cat.split(' ')[0] : ''} 
+                  <button style="border:none; background:none; color:var(--danger); cursor:pointer; font-weight:800;" onclick="adminRemoveSingleFlower('${u}', ${idx})">×</button>
+                </span>
+              `).join('') || '<span style="font-size:12px; color:var(--text2);">Henüz çiçek yok.</span>'}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    tasksContainer.innerHTML = tasksHtml;
+
+    const fb = getFeedbacks();
+    const fbBox = document.getElementById("adminFeedbacks");
+    fbBox.innerHTML = fb.map(f => `
+      <div style="background:var(--surface-subtle); padding:10px 14px; border-radius:10px; border:1px solid var(--border); margin-bottom:8px;">
+        <div style="font-size:11px; color:var(--text2); font-weight:700;">👤 ${f.user} — 🕒 ${f.date}</div>
+        <div style="font-size:13px; margin-top:4px;">${f.msg}</div>
+      </div>
+    `).join('') || `<div style="color:var(--text2); font-size:13px;">Gelen geri bildirim bulunmuyor.</div>`;
+  }
+
+  function adminAddGold(u) {
+    const input = document.getElementById(`addGold-${u}`);
+    const amount = parseInt(input.value);
+    if (isNaN(amount) || amount === 0) { toast("Geçerli bir altın miktarı girin."); return; }
+    
+    const us = getUsers();
+    us[u].gold = Math.max(0, (us[u].gold || 0) + amount);
+    setUsers(us);
+    input.value = "";
+    toast(`${u} kullanıcısına ${amount > 0 ? '+' : ''}${amount} altın verildi!`);
+    renderAdmin();
+    if (curUser === u) loadUserScreen();
+  }
+
+  function adminClearFlowers(u) {
+    if (!confirm(`${u} kullanıcısının tüm çiçeklerini silmek istediğine emin misin?`)) return;
+    const us = getUsers();
+    us[u].gardenHistory = [];
+    setUsers(us);
+    toast(`${u} kullanıcısının bahçesi sıfırlandı.`);
+    renderAdmin();
+    if (curUser === u) loadUserScreen();
+  }
+
+  function adminRemoveSingleFlower(u, idx) {
+    const us = getUsers();
+    if (us[u].gardenHistory && us[u].gardenHistory[idx]) {
+      us[u].gardenHistory.splice(idx, 1);
+      setUsers(us);
+      toast("Çiçek silindi.");
+      renderAdmin();
+      if (curUser === u) loadUserScreen();
+    }
+  }
+
+  function adminSavePass(u) {
+    const np = document.getElementById(`pass-${u}`).value;
+    if (!np) return;
+    const us = getUsers();
+    us[u].pass = np;
+    setUsers(us);
+    toast(`${u} şifresi güncellendi.`);
+    renderAdmin();
+  }
+
+  function adminResetUser(u) {
+    if (u === ADMIN_USER) { toast("Admin hesabı silinemez!"); return; }
+    if (!confirm(`${u} kullanıcısını silmek istediğinize emin misiniz?`)) return;
+    const us = getUsers();
+    delete us[u];
+    setUsers(us);
+    toast(`${u} hesabı silindi.`);
+    renderAdmin();
+  }
+
+  function exportData() {
+    const us = getUsers();
+    const blob = new Blob([JSON.stringify(us[curUser], null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `gorev-bahcesi-${curUser}-yedek.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast("Yedek dosyası indirildi!");
+  }
+
+  function importData(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      try {
+        const parsed = JSON.parse(evt.target.result);
+        if (parsed && typeof parsed === 'object') {
+          const us = getUsers();
+          us[curUser] = sanitizeUserData(parsed);
+          setUsers(us);
+          loadUserScreen();
+          toast("Yedek başarıyla yüklendi!");
+        }
+      } catch(err) {
+        toast("Geçersiz yedek dosyası!");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function showTab(tab, ev) {
+    document.querySelectorAll(".tabs .tab").forEach(t => t.classList.remove("active"));
+    ev.target.classList.add("active");
+    ['takvim', 'bahce', 'dukkan', 'geribildirim', 'ayarlar', 'admin'].forEach(t => {
+      const el = document.getElementById("p-" + t);
+      if (el) el.classList.toggle("hidden", t !== tab);
+    });
+    if (tab === 'bahce') filterGarden(curGardenFilter);
+    if (tab === 'dukkan') renderShops();
+    if (tab === 'admin') renderAdmin();
+  }
+
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+  }
+
+  // Oturum Başlatma
+  initAdmin();
+  const savedSess = localStorage.getItem(STORAGE_KEYS.SESS);
+  if (savedSess && getUsers()[savedSess]) {
+    curUser = savedSess;
+    enterApp();
+  }
+</script>
+</body>
+</html>
